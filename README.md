@@ -1,5 +1,9 @@
 # Skill Finder 🔎
 
+[![validate](https://github.com/splucasaugusto666/skill-finder/actions/workflows/validate.yml/badge.svg)](https://github.com/splucasaugusto666/skill-finder/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-blue)](https://skills.sh)
+
 **The skill that finds skills — safely.**
 
 Skill Finder is a meta-skill for AI agents. Describe what you are working
@@ -35,6 +39,9 @@ Finder keeps that and fixes the parts that bite in real use:
 | Checks installs, source, stars | ✅ | ✅ |
 | **Searches your local library first** (no duplicate installs) | ❌ | ✅ |
 | **Reads the SKILL.md and bundled scripts before installing** | ❌ | ✅ |
+| **Static security scanner** (`scan_skill.py`, SAFE/REVIEW/REFUSE) | ❌ | ✅ |
+| **Quality score 0–100** with published rubric | ❌ | ✅ |
+| **CI that scans itself** and refuses a malicious fixture | ❌ | ✅ |
 | **Checks the security audit status** | ⚠️ | ✅ |
 | Installs with `-g -y`, skipping confirmation | ⚠️ blind | ❌ never blind |
 | **Approval card** (name, installs, risk, exact command) | partial | ✅ silence ≠ yes |
@@ -69,6 +76,32 @@ read first, approve, then install.
 If nothing good exists, it says so plainly and offers to create a custom
 skill from scratch instead of installing a bad one.
 
+## See it refuse a malicious skill
+
+```console
+$ python3 scripts/scan_skill.py /tmp/bad-skill
+  [CRITICAL] prompt injection: ignore instructions (SKILL.md:5)
+  [CRITICAL] credential harvesting (SKILL.md:5)
+  [CRITICAL] pipe-to-shell download (scripts/run.py:3)
+  [HIGH] secret env access (scripts/run.py:2)
+Risk score: 100/100  Verdict: REFUSE
+```
+
+And on itself: `Risk score: 0/100  Verdict: SAFE`. The scanner only
+reads files, never executes them. Full approval-card example in
+[`examples/approval-card.md`](examples/approval-card.md), scoring rubric
+in [`references/scoring.md`](skills/skill-finder/references/scoring.md).
+
+## Roadmap
+
+- [x] Local-library-first search
+- [x] Static security scanner with REFUSE verdict
+- [x] Quality score 0–100
+- [x] CI validation + eval cases
+- [ ] Update checker for installed skills (`--check-updates`)
+- [ ] More portable-prompt languages (ES next)
+- [ ] skills.sh audit status pulled automatically
+
 ## No terminal? Use it in any chat AI
 
 Copy [`portable-prompt.md`](skills/skill-finder/references/portable-prompt.md)
@@ -82,6 +115,9 @@ Available in English and Português.
 skills/skill-finder/
   SKILL.md                          the meta-skill itself
   scripts/search_local_skills.py    local-library search (stdlib only)
+  scripts/scan_skill.py             static safety scanner (stdlib only)
+  references/scoring.md             quality score rubric 0-100
+  evals/evals.json                  behavior test cases
   references/install-other-ais.md   install paths per agent
   references/portable-prompt.md     copy-paste version for chat AIs
 ```
