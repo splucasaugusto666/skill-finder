@@ -1,6 +1,5 @@
 # Skill Finder 🔎
 
-[![validate](https://github.com/splucasaugusto666/skill-finder/actions/workflows/validate.yml/badge.svg)](https://github.com/splucasaugusto666/skill-finder/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-blue)](https://skills.sh)
 
@@ -41,7 +40,7 @@ Finder keeps that and fixes the parts that bite in real use:
 | **Reads the SKILL.md and bundled scripts before installing** | ❌ | ✅ |
 | **Static security scanner** (`scan_skill.py`, SAFE/REVIEW/REFUSE) | ❌ | ✅ |
 | **Quality score 0–100** with published rubric | ❌ | ✅ |
-| **CI that scans itself** and refuses a malicious fixture | ❌ | ✅ |
+| **Self-scan + malicious-fixture test** in the repo | ❌ | ✅ |
 | **Checks the security audit status** | ⚠️ | ✅ |
 | Installs with `-g -y`, skipping confirmation | ⚠️ blind | ❌ never blind |
 | **Approval card** (name, installs, risk, exact command) | partial | ✅ silence ≠ yes |
@@ -97,7 +96,8 @@ in [`references/scoring.md`](skills/skill-finder/references/scoring.md).
 - [x] Local-library-first search
 - [x] Static security scanner with REFUSE verdict
 - [x] Quality score 0–100
-- [x] CI validation + eval cases
+- [x] Eval cases + self-scan test
+- [ ] Enable CI workflow (file ready in repo history pending workflow permission)
 - [ ] Update checker for installed skills (`--check-updates`)
 - [ ] More portable-prompt languages (ES next)
 - [ ] skills.sh audit status pulled automatically
